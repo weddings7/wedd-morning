@@ -227,7 +227,11 @@
     </section>
   </main>
   
-  <!-- Updated cache busting token version 5 -->
-  <script src="script.js?v=5"></script>
+  <!-- إعطاء الجافا سكريبت التوقيت المستهدف لصباح العرس بدقة لمنع تعارض الملفات -->
+  <script>
+    window.countdownTargetDate = new Date('2026-08-21T12:00:00+01:00').getTime();
+  </script>
+  <!-- تفعيل الاصدار السادس لكسر التخزين المؤقت (Cache Busting) -->
+  <script src="script.js?v=6"></script>
 </body>
 </html>
