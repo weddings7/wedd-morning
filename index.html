@@ -222,16 +222,42 @@
       </p>
       <footer>
         <span class="latin-number">21 · 08 · 2026</span>
-        <span>صُنعت بمحبة ليومنا المميّز</span>
+        <span>صُنعت بمحبة ليومنا المميّزة</span>
       </footer>
     </section>
   </main>
   
-  <!-- إعطاء الجافا سكريبت التوقيت المستهدف لصباح العرس بدقة لمنع تعارض الملفات -->
   <script>
     window.countdownTargetDate = new Date('2026-08-21T12:00:00+01:00').getTime();
+
+    // كود مدمج لضمان إظهار الأقسام فور التمرير دون الاعتماد الكامل على الملف الخارجي
+    document.addEventListener("DOMContentLoaded", function() {
+      const revealElements = document.querySelectorAll("[data-reveal]");
+      
+      function checkReveal() {
+        const triggerBottom = window.innerHeight * 0.85;
+        revealElements.forEach(el => {
+          const boxTop = el.getBoundingClientRect().top;
+          if(boxTop < triggerBottom) {
+            el.classList.add("active");
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+          }
+        });
+      }
+      
+      revealElements.forEach(el => {
+        el.style.transition = "all 1s ease";
+        if (!el.classList.contains("active")) {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(40px)";
+        }
+      });
+
+      window.addEventListener("scroll", checkReveal);
+      checkReveal();
+    });
   </script>
-  <!-- تفعيل الاصدار السادس لكسر التخزين المؤقت (Cache Busting) -->
   <script src="script.js?v=6"></script>
 </body>
 </html>
